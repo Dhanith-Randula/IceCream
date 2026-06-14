@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>IceCreamy — Artisan Ice Cream, Crafted for the Bold & Indulgent</title>
+  <meta name="description"
+    content="Indulge in IceCreamy's premium artisan ice cream — handcrafted from pure, natural ingredients. Explore our limited-batch flavors and taste the luxury difference. Order now." />
+  <meta name="keywords"
+    content="artisan ice cream, premium ice cream, handcrafted gelato, luxury dessert, gourmet ice cream, natural ingredients" />
+  <meta property="og:title" content="IceCreamy — Artisan Ice Cream, Crafted for the Bold" />
+  <meta property="og:description"
+    content="Taste the luxury of handcrafted, premium artisan ice cream. Pure ingredients. Unforgettable flavors." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>" />
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" defer></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+
+<body>
+
+  <!-- ====================================================
+       FIXED CANVAS — Scroll-Driven Image Sequence
+       Sits behind all page content via z-index.
+       Frames advance from page-top → bottom of #faq.
+       ==================================================== -->
+  <div id="seq-fixed-wrap" aria-hidden="true">
+    <canvas id="seq-canvas"></canvas>
+
+    <!-- Gold loading bar (bottom of viewport) -->
+    <div class="seq-loader" id="seq-loader" role="progressbar" aria-valuenow="0" aria-valuemax="100">
+      <div class="seq-loader-bar" id="seq-progress"></div>
+    </div>
+
+    <!-- Side frame-progress track -->
+    <div class="seq-frame-track">
+      <div class="seq-frame-fill" id="seq-frame-fill"></div>
+    </div>
+
+    <!-- Scroll hint (fades as user scrolls) -->
+    <div class="seq-scroll-hint" id="seq-scroll-hint">
+      <div class="seq-hint-inner">
+        <div class="seq-hint-mouse">
+          <div class="seq-hint-wheel"></div>
+        </div>
+        <span>Scroll to Experience</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       TOAST NOTIFICATION
+       ==================================================== -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <div class="toast-icon">
+      <i class="fa-solid fa-check" aria-hidden="true"></i>
+    </div>
+    <div class="toast-body">
+      <strong>You're in!</strong>
+      <span>Check your inbox for your 15% off code.</span>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       NAVBAR
+       ==================================================== -->
+  <header>
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="container">
+        <div class="nav-inner">
+
+          <a href="#hero" class="nav-logo" aria-label="IceCreamy Home">
+            <div class="nav-logo-icon" aria-hidden="true">
+              <i class="fa-solid fa-ice-cream"></i>
+            </div>
+            Ice<span>Creamy</span>
+          </a>
+
+          <ul class="nav-links" role="list">
+            <li><a href="#features">Craft</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#flavors">Flavors</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <a href="#flavors" class="btn btn-primary" id="nav-cta-btn">
+              <span style="position: relative; display: inline-flex; align-items: center; margin-right: 6px;">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span id="cart-count" class="cart-count-badge">0</span>
+              </span>
+              Order Now
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false"
+              aria-controls="mobile-nav">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#features" class="mobile-link"><i class="fa-solid fa-star" aria-hidden="true"></i> Craft</a></li>
+        <li><a href="#about" class="mobile-link"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Story</a></li>
+        <li><a href="#flavors" class="mobile-link"><i class="fa-solid fa-ice-cream" aria-hidden="true"></i> Flavors</a>
+        </li>
+        <li><a href="#testimonials" class="mobile-link"><i class="fa-solid fa-comments" aria-hidden="true"></i>
+            Reviews</a></li>
+        <li><a href="#faq" class="mobile-link"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> FAQ</a>
+        </li>
+      </ul>
+      <a href="#flavors" class="btn btn-primary mobile-link" style="width:100%;justify-content:center;">
+        <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+        Order Now — Free Shipping
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================
+         HERO — Full-height section over the fixed canvas
+         The fixed canvas (#seq-canvas) behind it animates
+         frame-by-frame as the user scrolls the whole page.
+         ==================================================== -->
+    <section id="hero" aria-label="Hero" class="hero-section">
+
+      <!-- Floating Particles -->
+      <div class="hero-particles" aria-hidden="true" id="particles"></div>
+
+      <!-- Content -->
+      <div class="container">
+        <div class="hero-content-wrap" id="hero-content">
+
+          <div class="hero-badge" id="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Limited Batch — Summer 2025
+          </div>
+
+          <h1 class="hero-headline" id="hero-headline">
+            Every Scoop<br />
+            Is a <em>Moment</em><br />
+            Worth Craving.
+          </h1>
+
+          <p class="hero-sub" id="hero-sub">
+            Handcrafted from nature's finest ingredients.
+            No compromises. No shortcuts. Just pure,
+            <strong style="color:var(--clr-cream-muted)">artisan-made</strong> indulgence —
+            delivered to your door.
+          </p>
+
+          <div class="hero-actions" id="hero-actions">
+            <a href="#flavors" class="btn btn-primary btn-lg" id="hero-cta-primary">
+              <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+              Explore Flavors
+            </a>
+            <a href="#about" class="btn btn-outline btn-lg" id="hero-cta-secondary">
+              <i class="fa-solid fa-play" aria-hidden="true"></i>
+              Our Story
+            </a>
+          </div>
+
+          <div class="hero-trust" id="hero-trust">
+            <div class="hero-trust-item">
+              <i class="fa-solid fa-shield-check hero-trust-icon" aria-hidden="true"></i>
+              <span>100% Natural</span>
+            </div>
+            <div class="hero-trust-item">
+              <i class="fa-solid fa-award hero-trust-icon" aria-hidden="true"></i>
+              <span>Award-Winning Craft</span>
+            </div>
+            <div class="hero-trust-item">
+              <i class="fa-solid fa-truck-fast hero-trust-icon" aria-hidden="true"></i>
+              <span>Free Delivery</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================
+         MARQUEE
+         ==================================================== -->
+    <div class="marquee-section" aria-label="Brand highlights" role="marquee">
+      <div class="marquee-track" id="marquee-track">
+        <!-- Items duplicated for seamless loop -->
+        <span class="marquee-item">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          Artisan Crafted
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+          Pure Ingredients
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+          30+ Premium Flavors
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-award" aria-hidden="true"></i>
+          Award-Winning Taste
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+          Free Shipping Over $50
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+          Handmade Daily
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+          No Artificial Colors
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          Limited Batches
+        </span>
+        <!-- Duplicate set -->
+        <span class="marquee-item">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          Artisan Crafted
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+          Pure Ingredients
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+          30+ Premium Flavors
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-award" aria-hidden="true"></i>
+          Award-Winning Taste
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+          Free Shipping Over $50
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+          Handmade Daily
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+          No Artificial Colors
+        </span>
+        <span class="marquee-item">
+          <i class="fa-solid fa-gem" aria-hidden="true"></i>
+          Limited Batches
+        </span>
+      </div>
+    </div>
+
+    <!-- ====================================================
+         FEATURES / CRAFTSMANSHIP
+         ==================================================== -->
+    <section class="section-pad" id="features" aria-labelledby="features-title">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-label reveal">
+            <i class="fa-solid fa-flask" aria-hidden="true"></i>
+            The Art of Craft
+          </div>
+          <div class="gold-divider reveal"></div>
+          <h2 class="section-title reveal" id="features-title">
+            Obsessively Made.<br />
+            <span class="text-gradient">Passionately Pure.</span>
+          </h2>
+          <p class="section-sub reveal">
+            Every batch begins with a promise — no shortcuts, no compromises.
+            Just honest ingredients and an undying love for the craft.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card reveal">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+            <h3 class="feature-title">Farm-to-Scoop Purity</h3>
+            <p class="feature-desc">
+              We source directly from certified organic farms. Every strawberry, every vanilla pod,
+              every drop of cream is hand-selected for peak flavor. What you taste is pure nature — nothing more.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" style="transition-delay:0.1s;">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <i class="fa-solid fa-hands"></i>
+            </div>
+            <h3 class="feature-title">Handmade Daily, Always Fresh</h3>
+            <p class="feature-desc">
+              Our artisan churners wake before sunrise to craft each batch by hand.
+              Small batches. Slow process. Maximum flavor. Never frozen,
+              always fresh — because you deserve it that way.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" style="transition-delay:0.2s;">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <i class="fa-solid fa-ban"></i>
+            </div>
+            <h3 class="feature-title">Zero Artificial Anything</h3>
+            <p class="feature-desc">
+              No artificial flavors, no preservatives, no synthetic dyes.
+              Every color you see, every aroma you smell — it's 100% real.
+              Clean ingredients for a clean conscience.
+            </p>
+          </article>
+
+          <article class="feature-card reveal" style="transition-delay:0.3s;">
+            <div class="feature-icon-wrap" aria-hidden="true">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="feature-title">Award-Winning Recipes</h3>
+            <p class="feature-desc">
+              Three consecutive years of the Artisan Dessert Guild Award.
+              Our recipes are tested, refined, and celebrated by the world's most discerning palates.
+              Greatness doesn't happen by accident.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         ABOUT / STORY
+         ==================================================== -->
+    <section class="about-section section-pad" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+
+          <div class="about-image-wrap reveal-left">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80&auto=format&fit=crop"
+              alt="Artisan ice cream maker crafting a batch in the kitchen" loading="lazy" width="800" height="1000" />
+            <div class="about-image-badge float-badge">
+              <div class="badge-icon" aria-hidden="true">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <div class="badge-text">
+                <strong>Est. 2014</strong>
+                <span>A decade of pure passion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal-right">
+            <div class="about-eyebrow">
+              <i class="fa-solid fa-heart" aria-hidden="true"></i>
+              Our Story
+            </div>
+            <h2 class="about-title" id="about-title">
+              Born from Passion.<br />
+              Built on <em>Pure Love</em>.
+            </h2>
+            <p class="about-body">
+              It started in a tiny kitchen in 2014. A grandmother's recipe. A borrowed churn.
+              And an unshakeable belief that ice cream should taste like a memory — rich, warm, and utterly real.
+            </p>
+            <p class="about-body">
+              Today, IceCreamy ships across the country, but our soul hasn't changed.
+              Every scoop still begins with the same question: <em style="color:var(--clr-cream-muted)">"Would Grandma
+                approve?"</em>
+              If the answer is yes, it earns a place in our lineup.
+            </p>
+            <p class="about-body">
+              We're not a factory. We're a family of obsessed craftspeople who believe
+              that <strong style="color:var(--clr-text-primary)">premium ingredients + patient process = pure
+                magic.</strong>
+            </p>
+
+            <a href="#flavors" class="btn btn-outline" style="margin-top:var(--space-4);">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              Taste the Story
+            </a>
+
+            <div class="about-stats">
+              <div class="stat-item">
+                <div class="stat-num" data-count="10">10</div>
+                <div class="stat-label">Years of Artisan Craft</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-count="30">30+</div>
+                <div class="stat-label">Signature Flavors</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-count="50">50K+</div>
+                <div class="stat-label">Happy Customers</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FLAVORS SHOWCASE
+         ==================================================== -->
+    <section class="section-pad" id="flavors" aria-labelledby="flavors-title">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-label reveal">
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            The Collection
+          </div>
+          <div class="gold-divider reveal"></div>
+          <h2 class="section-title reveal" id="flavors-title">
+            Flavors That Linger<br />
+            <span class="text-gradient">Long After the Last Scoop.</span>
+          </h2>
+          <p class="section-sub reveal">
+            Each flavor is a world of its own — crafted for those who refuse to settle
+            for ordinary. Limited batches. Seasonal drops. Never boring.
+          </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flavors-filters reveal">
+          <button class="filter-btn active" data-filter="all">All Flavors</button>
+          <button class="filter-btn" data-filter="bestseller">Bestsellers</button>
+          <button class="filter-btn" data-filter="limited">Limited Batches</button>
+          <button class="filter-btn" data-filter="new">New Drops</button>
+        </div>
+
+        <div class="flavors-grid" id="flavors-grid">
+
+          <!-- Flavor Card 1 -->
+          <article class="flavor-card reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1633933358116-a27b902fad35?w=600&q=80&auto=format&fit=crop"
+                alt="Madagascar Vanilla Bean ice cream scoop" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Madagascar Vanilla Bean</h3>
+              <p class="flavor-desc">
+                Velvety smooth with real Bourbon vanilla specks from Madagascar's finest groves.
+                The classic, perfected to an art form.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$12 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Madagascar Vanilla Bean to cart" id="add-to-cart-1"
+                  data-name="Madagascar Vanilla Bean">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 2 -->
+          <article class="flavor-card reveal" data-category="limited" style="transition-delay:0.1s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=600&q=80&auto=format&fit=crop"
+                alt="Dark Chocolate Truffle ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Limited</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Dark Chocolate Truffle</h3>
+              <p class="flavor-desc">
+                72% cacao from Ecuador, hand-folded with sea-salted truffle fragments.
+                Decadently rich. Dangerously addictive.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Dark Chocolate Truffle to cart" id="add-to-cart-2"
+                  data-name="Dark Chocolate Truffle">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 3 -->
+          <article class="flavor-card reveal" data-category="new" style="transition-delay:0.2s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?w=600&q=80&auto=format&fit=crop"
+                alt="Strawberry Fields ice cream with fresh berries" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">New Drop</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Strawberry Fields</h3>
+              <p class="flavor-desc">
+                Sun-kissed California strawberries, slowly steeped overnight, then churned
+                into a blush-pink, berry-forward masterpiece.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Strawberry Fields to cart" id="add-to-cart-3"
+                  data-name="Strawberry Fields">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 4 -->
+          <article class="flavor-card reveal" data-category="bestseller" style="transition-delay:0.3s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80&auto=format&fit=crop"
+                alt="Salted Caramel Swirl ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Fan Favorite</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Salted Caramel Swirl</h3>
+              <p class="flavor-desc">
+                Buttery caramel ribbons twisted through our signature cream base,
+                finished with fleur de sel. Sweet, salty, and utterly irresistible.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Salted Caramel Swirl to cart" id="add-to-cart-4"
+                  data-name="Salted Caramel Swirl">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 5 -->
+          <article class="flavor-card reveal" data-category="limited" style="transition-delay:0.1s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1560008581-09826d1de69e?w=600&q=80&auto=format&fit=crop"
+                alt="Pistachio Rose gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Limited</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Pistachio Rose</h3>
+              <p class="flavor-desc">
+                Persian pistachios slow-roasted to perfection, blended with organic rose water
+                and a whisper of cardamom. Exotic. Unforgettable.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Pistachio Rose to cart" id="add-to-cart-5"
+                  data-name="Pistachio Rose">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 6 -->
+          <article class="flavor-card reveal" data-category="new" style="transition-delay:0.2s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600&q=80&auto=format&fit=crop"
+                alt="Honeycomb Toffee ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">New Drop</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Honeycomb Toffee</h3>
+              <p class="flavor-desc">
+                Wildflower honey caramel base studded with hand-shattered honeycomb pieces.
+                Crunchy, creamy, and golden through and through.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Honeycomb Toffee to cart" id="add-to-cart-6"
+                  data-name="Honeycomb Toffee">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 7 (New addition) -->
+          <article class="flavor-card reveal" data-category="bestseller" style="transition-delay:0.1s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80&auto=format&fit=crop"
+                alt="Espresso Dark Roast ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Espresso Dark Roast</h3>
+              <p class="flavor-desc">
+                Bold, slow-extracted espresso beans blended with bittersweet cacao nibs
+                and a velvet cream base. A true caffeine-infused luxury.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Espresso Dark Roast to cart" id="add-to-cart-7"
+                  data-name="Espresso Dark Roast">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 8 (New addition) -->
+          <article class="flavor-card reveal" data-category="new" style="transition-delay:0.2s;">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1505394033641-4d324040010f?w=600&q=80&auto=format&fit=crop"
+                alt="Vegan Matcha Coconut gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">New Drop</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Vegan Matcha Coconut</h3>
+              <p class="flavor-desc">
+                Premium ceremonial Uji matcha stone-ground and whisked with rich organic coconut cream.
+                Perfectly sweet, earthy, and 100% plant-based.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Vegan Matcha Coconut to cart" id="add-to-cart-8"
+                  data-name="Vegan Matcha Coconut">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Extra Flavor Cards (12 additional cards) -->
+
+          <!-- Flavor Card 9 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1567206563066-1163047862dd?w=600&q=80&auto=format&fit=crop"
+                alt="Salted Peanut Butter Crisp ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Salted Peanut Butter Crisp</h3>
+              <p class="flavor-desc">
+                Creamy roasted peanut butter base, studded with crispy honeycomb wafers
+                and sea-salted chocolate chunks.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Salted Peanut Butter Crisp to cart" id="add-to-cart-9"
+                  data-name="Salted Peanut Butter Crisp">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 10 -->
+          <article class="flavor-card extra-flavor reveal" data-category="limited">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1549395156-e0c1fe6fc7a5?w=600&q=80&auto=format&fit=crop"
+                alt="Lavender Honeycomb gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Limited Batch</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Lavender Honeycomb</h3>
+              <p class="flavor-desc">
+                Infused with organic culinary French lavender and tossed with golden flakes
+                of wildflower honeycomb.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Lavender Honeycomb to cart" id="add-to-cart-10"
+                  data-name="Lavender Honeycomb">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 11 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80&auto=format&fit=crop"
+                alt="Mint Dark Chocolate Chunk ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Fan Favorite</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Mint Dark Chocolate Chunk</h3>
+              <p class="flavor-desc">
+                Fresh peppermint leaf infusion churned with shaved flakes of organic
+                70% single-origin dark chocolate.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Mint Dark Chocolate Chunk to cart" id="add-to-cart-11"
+                  data-name="Mint Dark Chocolate Chunk">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 12 -->
+          <article class="flavor-card extra-flavor reveal" data-category="new">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&auto=format&fit=crop"
+                alt="Coconut Lime Sorbet" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">Vegan</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Coconut Lime Sorbet</h3>
+              <p class="flavor-desc">
+                Tangy, freshly squeezed Key lime juice churned with organic coconut milk
+                and a touch of raw agave. Zesty & refreshing.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$12 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Coconut Lime Sorbet to cart" id="add-to-cart-12"
+                  data-name="Coconut Lime Sorbet">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 13 -->
+          <article class="flavor-card extra-flavor reveal" data-category="new">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1516559828984-fb3b99548b21?w=600&q=80&auto=format&fit=crop"
+                alt="Mango Passionfruit Swirl gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">New Drop</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Mango Passionfruit Swirl</h3>
+              <p class="flavor-desc">
+                Ripe tropical Alphonso mango gelato swirled with tart passionfruit nectar ribbon.
+                A sun-drenched, fruity escape.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Mango Passionfruit Swirl to cart" id="add-to-cart-13"
+                  data-name="Mango Passionfruit Swirl">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 14 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1580911586566-d359f143cf91?w=600&q=80&auto=format&fit=crop"
+                alt="Bourbon Pecan Praline ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Bourbon Pecan Praline</h3>
+              <p class="flavor-desc">
+                Kentucky straight bourbon vanilla base, packed with caramelized Southern pecans
+                and a dark brown sugar butter swirl.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Bourbon Pecan Praline to cart" id="add-to-cart-14"
+                  data-name="Bourbon Pecan Praline">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 15 -->
+          <article class="flavor-card extra-flavor reveal" data-category="limited">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1534706936960-85aa4b13d86c?w=600&q=80&auto=format&fit=crop"
+                alt="Red Velvet Cheesecake ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Limited Batch</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Red Velvet Cheesecake</h3>
+              <p class="flavor-desc">
+                Creamy cheesecake base swirled with a cocoa red velvet ribbon and cocoa-dusted cake
+                crumble pieces. Absolute decadence.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Red Velvet Cheesecake to cart" id="add-to-cart-15"
+                  data-name="Red Velvet Cheesecake">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 16 -->
+          <article class="flavor-card extra-flavor reveal" data-category="limited">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600&q=80&auto=format&fit=crop"
+                alt="Spiced Apple Cinnamon ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Seasonal</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Spiced Apple Cinnamon</h3>
+              <p class="flavor-desc">
+                Fresh Honeycrisp apple compote with cinnamon and cloves, folded into
+                our signature sweet cream. Tastes like autumn.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Spiced Apple Cinnamon to cart" id="add-to-cart-16"
+                  data-name="Spiced Apple Cinnamon">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 17 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1571115177098-24ec425961d0?w=600&q=80&auto=format&fit=crop"
+                alt="Tiramisu Mascarpone ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Tiramisu Mascarpone</h3>
+              <p class="flavor-desc">
+                Mascarpone cream folded with espresso-soaked ladyfinger sponge and a heavy dust
+                of premium dark cocoa.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Tiramisu Mascarpone to cart" id="add-to-cart-17"
+                  data-name="Tiramisu Mascarpone">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 18 -->
+          <article class="flavor-card extra-flavor reveal" data-category="new">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1553177595-4de2bb0842b9?w=600&q=80&auto=format&fit=crop"
+                alt="Vegan Raspberry Fudge gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">Vegan</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Vegan Raspberry Fudge</h3>
+              <p class="flavor-desc">
+                Oat milk cream base swirled with wild raspberry purée and thick ribbons of house-made
+                dairy-free dark chocolate fudge.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Vegan Raspberry Fudge to cart" id="add-to-cart-18"
+                  data-name="Vegan Raspberry Fudge">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 19 -->
+          <article class="flavor-card extra-flavor reveal" data-category="limited">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1610631627943-cd64b2b1fffe?w=600&q=80&auto=format&fit=crop"
+                alt="Lemon Blueberry Shortbread gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Limited Batch</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Lemon Blueberry Shortbread</h3>
+              <p class="flavor-desc">
+                Zesty lemon curd ice cream ribboned with sweet Maine blueberry jam and crushed
+                buttery shortbread cookies.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Lemon Blueberry Shortbread to cart" id="add-to-cart-19"
+                  data-name="Lemon Blueberry Shortbread">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 20 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80&auto=format&fit=crop"
+                alt="White Chocolate Macadamia gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Fan Favorite</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">White Chocolate Macadamia</h3>
+              <p class="flavor-desc">
+                Sweet white chocolate cream churned with toasted, honey-glazed Hawaiian
+                macadamia nuts. Smooth & buttery.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$15 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add White Chocolate Macadamia to cart" id="add-to-cart-20"
+                  data-name="White Chocolate Macadamia">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 21 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&q=80&auto=format&fit=crop"
+                alt="Brownie Batter Swirl ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Bestseller</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Brownie Batter Swirl</h3>
+              <p class="flavor-desc">
+                Thick chocolate batter base swirled with soft fudge brownie chunks and chocolate
+                sprinkles. Super rich.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Brownie Batter Swirl to cart" id="add-to-cart-21"
+                  data-name="Brownie Batter Swirl">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 22 -->
+          <article class="flavor-card extra-flavor reveal" data-category="new">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1582234372722-50d7ccc30e5b?w=600&q=80&auto=format&fit=crop"
+                alt="Vegan Peach Crisp gelato" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag new">Vegan</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Vegan Peach Crisp</h3>
+              <p class="flavor-desc">
+                Creamy almond milk base churned with sweet, fire-roasted peaches and organic
+                oat crumble clusters.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$13 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Vegan Peach Crisp to cart" id="add-to-cart-22"
+                  data-name="Vegan Peach Crisp">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 23 -->
+          <article class="flavor-card extra-flavor reveal" data-category="limited">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=600&q=80&auto=format&fit=crop"
+                alt="Blackberry Honey Lavender ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag limited">Seasonal</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Blackberry Honey Lavender</h3>
+              <p class="flavor-desc">
+                Wild blackberries cooked down with local wildflower honey, folded into lavender-steeped
+                sweet cream.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Blackberry Honey Lavender to cart" id="add-to-cart-23"
+                  data-name="Blackberry Honey Lavender">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flavor Card 24 -->
+          <article class="flavor-card extra-flavor reveal" data-category="bestseller">
+            <div class="flavor-image">
+              <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=600&q=80&auto=format&fit=crop"
+                alt="Salted Maple Pecan ice cream" loading="lazy" width="600" height="450" />
+              <div class="flavor-overlay"></div>
+              <span class="flavor-tag bestseller">Fan Favorite</span>
+            </div>
+            <div class="flavor-body">
+              <h3 class="flavor-name">Salted Maple Pecan</h3>
+              <p class="flavor-desc">
+                Vermont grade-A maple syrup base, folded with roasted, sea-salted pecans.
+                Rich, nutty, and sweet.
+              </p>
+              <div class="flavor-footer">
+                <div>
+                  <div class="flavor-price">$14 <span class="flavor-price-label">/ pint</span></div>
+                </div>
+                <button class="flavor-btn" aria-label="Add Salted Maple Pecan to cart" id="add-to-cart-24"
+                  data-name="Salted Maple Pecan">
+                  <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div style="text-align:center; margin-top:var(--space-8);">
+          <button id="view-all-flavors-btn" class="btn btn-outline btn-lg reveal">
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            View All 30+ Flavors
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================
+         WHY CHOOSE US
+         ==================================================== -->
+    <section class="why-section section-pad" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="why-grid">
+
+          <div>
+            <div class="section-label reveal" style="margin-bottom:var(--space-2);">
+              <i class="fa-solid fa-medal" aria-hidden="true"></i>
+              Why IceCreamy
+            </div>
+            <div class="gold-divider reveal" style="margin-inline:0; margin-bottom:var(--space-3);"></div>
+            <h2 class="section-title reveal" id="why-title" style="text-align:left; margin-bottom:var(--space-3);">
+              The Difference<br />
+              <span class="text-gradient">You Can Taste.</span>
+            </h2>
+            <p class="section-sub reveal" style="text-align:left; margin-inline:0; margin-bottom:var(--space-6);">
+              We do things differently — and it shows in every single bite.
+            </p>
+
+            <div class="why-list">
+              <div class="why-item reveal">
+                <div class="why-icon" aria-hidden="true">
+                  <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="why-text">
+                  <h4>Certified Organic Ingredients</h4>
+                  <p>Every ingredient carries an organic certification.
+                    We trace every component back to its source. You eat clean — always.</p>
+                </div>
+              </div>
+              <div class="why-item reveal" style="transition-delay:0.1s;">
+                <div class="why-icon" aria-hidden="true">
+                  <i class="fa-solid fa-temperature-low"></i>
+                </div>
+                <div class="why-text">
+                  <h4>Cold-Chain Excellence</h4>
+                  <p>Our proprietary packaging keeps your ice cream at the perfect
+                    temperature from our kitchen to your door. Every time. No exceptions.</p>
+                </div>
+              </div>
+              <div class="why-item reveal" style="transition-delay:0.2s;">
+                <div class="why-icon" aria-hidden="true">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </div>
+                <div class="why-text">
+                  <h4>100% Happiness Guarantee</h4>
+                  <p>Not obsessed? Get a full refund or replacement — zero questions asked.
+                    Your joy is our only currency.</p>
+                </div>
+              </div>
+              <div class="why-item reveal" style="transition-delay:0.3s;">
+                <div class="why-icon" aria-hidden="true">
+                  <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div class="why-text">
+                  <h4>Sustainably Made</h4>
+                  <p>Carbon-neutral operations. Compostable packaging.
+                    1% of every sale funds reforestation. Taste great. Do good.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-visual reveal-right">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80&auto=format&fit=crop"
+              alt="Premium ice cream being scooped with golden accents" loading="lazy" width="800" height="800" />
+            <div class="why-visual-overlay"></div>
+            <div class="why-visual-badge float-badge">
+              <div class="why-badge-num">4.9</div>
+              <div class="why-badge-label">
+                <i class="fa-solid fa-star" style="color:var(--clr-gold);font-size:0.65rem;" aria-hidden="true"></i>
+                Rating
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         STATS
+         ==================================================== -->
+    <section class="stats-section section-pad-sm" id="stats" aria-label="Social proof statistics">
+      <div class="container">
+
+        <div class="stats-grid">
+
+          <div class="stat-card reveal">
+            <iconify-icon icon="solar:users-group-rounded-bold" class="stat-card-icon"
+              aria-hidden="true"></iconify-icon>
+            <div class="stat-card-num" data-count="50000">50K+</div>
+            <div class="stat-card-label">Delighted Customers</div>
+            <div class="stat-card-sub">Across 48 states</div>
+          </div>
+
+          <div class="stat-card reveal" style="transition-delay:0.1s;">
+            <iconify-icon icon="solar:star-bold" class="stat-card-icon" aria-hidden="true"></iconify-icon>
+            <div class="stat-card-num" data-count="4.9">4.9</div>
+            <div class="stat-card-label">Average Rating</div>
+            <div class="stat-card-sub">From 12,000+ reviews</div>
+          </div>
+
+          <div class="stat-card reveal" style="transition-delay:0.2s;">
+            <iconify-icon icon="solar:ice-cream-bold" class="stat-card-icon" aria-hidden="true"></iconify-icon>
+            <div class="stat-card-num" data-count="30">30+</div>
+            <div class="stat-card-label">Artisan Flavors</div>
+            <div class="stat-card-sub">Rotated seasonally</div>
+          </div>
+
+          <div class="stat-card reveal" style="transition-delay:0.3s;">
+            <iconify-icon icon="solar:cup-star-bold" class="stat-card-icon" aria-hidden="true"></iconify-icon>
+            <div class="stat-card-num" data-count="8">8</div>
+            <div class="stat-card-label">Industry Awards</div>
+            <div class="stat-card-sub">Since 2018</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         TESTIMONIALS
+         ==================================================== -->
+    <section class="testimonials-section section-pad" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-label reveal">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            Real Love Stories
+          </div>
+          <div class="gold-divider reveal"></div>
+          <h2 class="section-title reveal" id="testimonials-title">
+            They Tasted It.<br />
+            <span class="text-gradient">They Never Went Back.</span>
+          </h2>
+          <p class="section-sub reveal">
+            Over 12,000 verified reviews. Here are just a few of the people
+            whose lives we've made sweeter.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+
+          <article class="testimonial-card reveal">
+            <div class="testimonial-verified" aria-label="Verified purchase">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              Verified
+            </div>
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="testimonial-text">
+              "I've tried artisan ice cream across Paris, Tokyo, and New York.
+              IceCreamy's Madagascar Vanilla is — without exaggeration — the finest
+              scoop I've ever had. The depth of flavor is unreal."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+                alt="Portrait of Sophie R., Food Blogger" class="author-avatar" loading="lazy" width="44" height="44" />
+              <div>
+                <div class="author-name">Sophie R.</div>
+                <div class="author-title">Food Blogger, NYC</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="transition-delay:0.1s;">
+            <div class="testimonial-verified" aria-label="Verified purchase">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              Verified
+            </div>
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="testimonial-text">
+              "My daughter asked for IceCreamy for her birthday instead of a cake.
+              That says it all. The Pistachio Rose is hauntingly beautiful.
+              We order every month without fail."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+                alt="Portrait of Marcus T., Verified Customer" class="author-avatar" loading="lazy" width="44"
+                height="44" />
+              <div>
+                <div class="author-name">Marcus T.</div>
+                <div class="author-title">Father of Three, Chicago</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal" style="transition-delay:0.2s;">
+            <div class="testimonial-verified" aria-label="Verified purchase">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              Verified
+            </div>
+            <div class="testimonial-quote" aria-hidden="true">"</div>
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <p class="testimonial-text">
+              "As a pastry chef, I'm impossibly picky about quality. IceCreamy
+              is what I reach for when I want to impress. The Dark Chocolate Truffle
+              is a masterclass in balance. Exceptional."
+            </p>
+            <div class="testimonial-author">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+                alt="Portrait of Elena M., Pastry Chef" class="author-avatar" loading="lazy" width="44" height="44" />
+              <div>
+                <div class="author-name">Elena M.</div>
+                <div class="author-title">Executive Pastry Chef, LA</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FAQ
+         ==================================================== -->
+    <section class="section-pad" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+
+        <div class="section-header">
+          <div class="section-label reveal">
+            <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+            Common Questions
+          </div>
+          <div class="gold-divider reveal"></div>
+          <h2 class="section-title reveal" id="faq-title">
+            Everything You<br />
+            <span class="text-gradient">Need to Know.</span>
+          </h2>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list">
+
+          <div class="faq-item" id="faq-0">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-0">
+              <span>How long does delivery take?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-0" role="region" aria-labelledby="faq-q-0">
+              <div class="faq-answer-inner">
+                We ship via priority overnight cold-chain delivery. Orders placed before 2pm ET
+                ship the same day and arrive the next morning — perfectly chilled and ready to scoop.
+                Weekend orders ship Monday. Tracking is sent via email the moment your order leaves our kitchen.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="faq-1">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+              <span>Are your products really 100% natural?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-q-1">
+              <div class="faq-answer-inner">
+                Absolutely. We use zero artificial flavors, colors, or preservatives — ever.
+                Every ingredient is USDA Certified Organic and can be traced directly to its source farm.
+                We publish full ingredient transparency reports quarterly on our website.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="faq-2">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+              <span>Do you offer a satisfaction guarantee?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-q-2">
+              <div class="faq-answer-inner">
+                Yes — unconditionally. If you're not completely head-over-heels in love with your order,
+                contact us within 48 hours and we'll issue a full refund or resend your order at no charge.
+                No receipts, no proof, no hassle. Your happiness is our only metric.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="faq-3">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+              <span>Can I customize a flavor box or gift set?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-q-3">
+              <div class="faq-answer-inner">
+                Absolutely. Our "Create Your Box" feature lets you mix and match any 4, 6, or 12
+                pints from our current collection. Gift sets include premium insulated packaging,
+                a handwritten card, and a ribbon — perfect for birthdays, anniversaries,
+                or simply showing someone you care.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="faq-4">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+              <span>Are your products allergy-friendly?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-q-4">
+              <div class="faq-answer-inner">
+                Most of our flavors contain dairy and may contain tree nuts.
+                We produce in a facility that also handles eggs and nuts.
+                Each product page clearly lists all allergens.
+                We're currently developing a dedicated vegan and dairy-free line —
+                sign up for our newsletter to be first to know when it launches.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" id="faq-5">
+            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+              <span>Do you offer subscriptions or recurring orders?</span>
+              <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-q-5">
+              <div class="faq-answer-inner">
+                Yes! Our "Scoop Club" subscription delivers a curated selection of our newest
+                and bestselling flavors to your door every 2 or 4 weeks.
+                Members receive 15% off every order, early access to limited drops,
+                and a free birthday pint. You can pause, skip, or cancel anytime — no strings attached.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================
+         NEWSLETTER
+         ==================================================== -->
+    <section class="newsletter-section section-pad" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter-card reveal">
+
+          <div class="newsletter-icon" aria-hidden="true">
+            <i class="fa-solid fa-envelope-open-text"></i>
+          </div>
+
+          <h2 class="newsletter-title" id="newsletter-title">
+            Join the Scoop Club
+          </h2>
+          <p class="newsletter-sub">
+            Get <strong style="color:var(--clr-gold);">15% off your first order</strong>,
+            early access to limited drops, and monthly artisan recipes —
+            delivered straight to your inbox.
+          </p>
+
+          <div class="newsletter-perks">
+            <span class="perk-badge">
+              <i class="fa-solid fa-percent" aria-hidden="true"></i>
+              15% Off First Order
+            </span>
+            <span class="perk-badge">
+              <i class="fa-solid fa-bell" aria-hidden="true"></i>
+              Early Access Drops
+            </span>
+            <span class="perk-badge">
+              <i class="fa-solid fa-gift" aria-hidden="true"></i>
+              Free Birthday Pint
+            </span>
+          </div>
+
+          <form class="newsletter-form" id="newsletter-form" novalidate aria-label="Newsletter signup">
+            <label for="newsletter-email" class="visually-hidden">Your email address</label>
+            <input type="email" id="newsletter-email" class="newsletter-input" placeholder="your@email.com" required
+              autocomplete="email" aria-required="true" aria-describedby="newsletter-privacy" />
+            <button type="submit" class="btn btn-primary" id="newsletter-submit">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Get 15% Off
+            </button>
+          </form>
+
+          <p class="newsletter-privacy" id="newsletter-privacy">
+            <i class="fa-solid fa-lock" style="color:var(--clr-gold);margin-right:4px;" aria-hidden="true"></i>
+            No spam, ever. Unsubscribe with one click. We respect your privacy.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================
+       FOOTER
+       ==================================================== -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo" style="margin-bottom:var(--space-2); display:inline-flex;"
+            aria-label="IceCreamy home">
+            <div class="nav-logo-icon" aria-hidden="true">
+              <i class="fa-solid fa-ice-cream"></i>
+            </div>
+            Ice<span>Creamy</span>
+          </a>
+          <p>
+            Artisan ice cream, handcrafted daily from nature's finest ingredients.
+            Pure, premium, and made with obsessive love since 2014.
+          </p>
+          <nav class="footer-social" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="IceCreamy on Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="IceCreamy on TikTok">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="IceCreamy on Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="IceCreamy on Pinterest">
+              <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="IceCreamy on YouTube">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+          </nav>
+        </div>
+
+        <nav aria-label="Flavors navigation">
+          <h3 class="footer-col-title">Flavors</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#flavors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Bestsellers</a></li>
+            <li><a href="#flavors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> New Drops</a></li>
+            <li><a href="#flavors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Limited Batches</a></li>
+            <li><a href="#flavors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Seasonal</a></li>
+            <li><a href="#flavors"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Gift Sets</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Company navigation">
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#about"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Our Story</a></li>
+            <li><a href="#features"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Craftsmanship</a></li>
+            <li><a href="#why"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Why IceCreamy</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Sustainability</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Careers</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Support navigation">
+          <h3 class="footer-col-title">Support</h3>
+          <ul class="footer-links" role="list">
+            <li><a href="#faq"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> FAQ</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Shipping Info</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Returns</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Track Order</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i> Contact Us</a></li>
+          </ul>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          &copy; 2025 IceCreamy. All rights reserved. Crafted with
+          <i class="fa-solid fa-heart" style="color:var(--clr-gold);margin-inline:2px;" aria-label="love"></i>
+          in the USA.
+        </p>
+        <nav class="footer-legal" aria-label="Legal navigation">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Settings</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ====================================================
+       VISUALLY HIDDEN UTILITY
+       ==================================================== -->
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <!-- Image Sequence Engine (loads before main) -->
+  <script src="js/sequence.js?v=4" defer></script>
+  <!-- Main JS -->
+  <script src="js/main.js?v=6" defer></script>
+</body>
+
+</html>
